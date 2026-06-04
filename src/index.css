@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Colors */
+  --bg-primary: #ffffff;
+  --text-primary: #111111;
+  --text-secondary: #555555;
+  --border-color: #e5e5e5;
+  
+  --accent-green-bg: #eaf6ee;
+  --accent-green-text: #1b5e20;
+  --accent-green-border: #2e7d32;
+  
+  --accent-pink-bg: #fdf0f4;
+  --accent-pink-text: #880e4f;
+  --accent-pink-border: #c2185b;
+  
+  --accent-orange-bg: #fff3e0;
+  --accent-orange-border: #e65100;
+  
+  --accent-yellow-line: #ffb300;
+  --accent-purple: #651fff;
+  --accent-mint-bg: #ebf6f0; /* Testimonial / newsletter light mint background */
+
+  /* Fonts */
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+
+  /* Layout */
+  --max-width: 1200px;
+  --header-height: 80px;
+  
+  /* Transitions */
+  --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-elastic: all 0.5s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+}
+
+/* Reset and Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+/* Typography Utilities */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Wavy Underline Accents */
+.wavy-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.wavy-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 6px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='6' viewBox='0 0 20 6'><path d='M0,3 C2,0 3,0 5,3 C7,6 8,6 10,3 C12,0 13,0 15,3 C17,6 18,6 20,3' fill='none' stroke='%23ffb300' stroke-width='2' stroke-linecap='round'/></svg>");
+  background-repeat: repeat-x;
+  background-size: 12px 6px;
+}
+
+/* Outline Pill Accents */
+.badge-pill-pink {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  border: 2px solid var(--accent-pink-border);
+  border-radius: 9999px;
+  background-color: var(--accent-pink-bg);
+  color: var(--accent-pink-text);
+  font-weight: 500;
+}
+
+.badge-pill-green {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  border: 2px solid var(--accent-green-border);
+  border-radius: 9999px;
+  background-color: var(--accent-green-bg);
+  color: var(--accent-green-text);
+  font-weight: 500;
+}
+
+/* Page Section Utility */
+.section {
+  padding: 100px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Layout Utilities */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 60px;
+}
+
+@media (max-width: 900px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .section {
+    padding: 60px 16px;
+  }
+}
+
+/* Button Styling */
+.btn-pill-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  border: 1px solid var(--text-primary);
+  border-radius: 9999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-pill-dark:hover {
+  background-color: transparent;
+  color: var(--text-primary);
+}
+
+.btn-pill-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 9999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-pill-light:hover {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  border-color: var(--text-primary);
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-slow {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+.pulse-bg {
+  animation: pulse-slow 8s ease-in-out infinite;
+}
